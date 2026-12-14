@@ -47,7 +47,7 @@ main{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 
 @media (max-width:700px){
   .bar{flex-wrap:wrap;gap:6px 12px;padding:10px 14px}
-  .logo img{height:44px!important}
+  .logo img{height:64px!important}
   nav{order:3;width:100%;display:flex;justify-content:center;gap:6px;border-top:1px solid var(--line);padding-top:4px}
   nav a{margin:0;padding:10px 14px;font-size:15px}
   main{padding:16px 14px calc(60px + env(safe-area-inset-bottom,0px))}
