@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "dresses": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "bookings": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$id": {
+        ".write": "(auth != null && root.child('admins').child(auth.uid).exists()) || (!data.exists() && newData.child('status').val() === 'Pending')",
+        ".validate": "newData.hasChildren(['dress','dressName','name','phone','from','to','status','createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "status": {
+          ".validate": "newData.val() === 'Pending' || newData.val() === 'Confirmed' || newData.val() === 'Cancelled'"
+        }
+      }
+    },
+    "blocks": {
+      ".read": true,
+      "$dress": {
+        "$date": {
+          ".write": "(auth != null && root.child('admins').child(auth.uid).exists()) || (!data.exists() && newData.isString())"
+        }
+      }
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "contact": {
+        "$k": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        }
+      }
+    }
+  }
+}
